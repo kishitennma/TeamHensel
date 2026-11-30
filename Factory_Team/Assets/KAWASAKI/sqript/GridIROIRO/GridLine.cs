@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GridLine : MonoBehaviour
 {
     [SerializeField] private Grid grid;
+    [SerializeField] private Camera grid_camera;
 
     [Header("表示範囲")]
     [SerializeField] private int startX = -10;
@@ -13,9 +15,49 @@ public class GridLine : MonoBehaviour
     [Header("線の設定")]
     [SerializeField] private Color line_color = Color.gray;
 
+    // 画面上での線の太さ（ピクセル）
+    [SerializeField] private float line_width_pixels = 2f;
+
+    // 作成したLineRendererを保存
+    private List<LineRenderer> line_list = new List<LineRenderer>();
+
     private void Start()
     {
+        if (grid_camera == null)
+        {
+            grid_camera = Camera.main;
+        }
+
         DrawGrid();
+    }
+
+    private void LateUpdate()
+    {
+        Update_Line_Width();
+    }
+
+    // ズームに合わせて線の太さを調整
+    private void Update_Line_Width()
+    {
+        if (grid_camera == null)
+            return;
+
+        // Orthographicカメラ用
+        if (!grid_camera.orthographic)
+            return;
+
+        float world_width =
+            grid_camera.orthographicSize * 2f
+            * line_width_pixels / Screen.height;
+
+        foreach (LineRenderer line in line_list)
+        {
+            if (line != null)
+            {
+                line.startWidth = world_width;
+                line.endWidth = world_width;
+            }
+        }
     }
 
     private void DrawGrid()
@@ -46,6 +88,9 @@ public class GridLine : MonoBehaviour
 
             CreateLine(gridLines.transform, start, end);
         }
+
+        // 初回の線幅を設定
+        Update_Line_Width();
     }
 
     private void CreateLine(
@@ -61,14 +106,15 @@ public class GridLine : MonoBehaviour
         line.SetPosition(0, start);
         line.SetPosition(1, end);
 
-        line.startWidth = 0.025f;
-        line.endWidth = 0.025f;
-
         line.material =
             new Material(Shader.Find("Sprites/Default"));
 
         line.startColor = line_color;
         line.endColor = line_color;
-        line.sortingOrder = 10;
+
+        line.sortingOrder = -10;
+
+        // 管理リストに登録
+        line_list.Add(line);
     }
 }
