@@ -17,6 +17,10 @@ public class Item : MonoBehaviour
             Macaron = 8,//ƒ}ƒJƒƒ“
             Pudding = 9,//ƒvƒŠƒ“
             flour = 10,//¬”•²
+            water = 11,//…
+            egg,//—‘
+            milk,//“û
+
             None = 9999,
     }
 
