@@ -27,6 +27,7 @@ public class Item : MonoBehaviour
               Kiji,//生地
               SweetBread,//菓子パン
               JamBread,//ジャムパン
+              solt,//塩
 
 
               None = 9999,
