@@ -7,12 +7,11 @@ public class Base : MonoBehaviour
     private Dictionary<Item.ItemID, int> sellPrices =
         new Dictionary<Item.ItemID, int>()
     {
-        { Item.ItemID.Wheat, 3 },     //小麦
+        { Item.ItemID.wheat, 3 },     //小麦
         { Item.ItemID.Choco, 3 },     //チョコ
         { Item.ItemID.Cake, 20 },     //ケーキ
         { Item.ItemID.Braed, 20 },     //パン
         { Item.ItemID.Cookie, 20 },    //クッキー
-        { Item.ItemID.Oreo, 20 },      //オレオ
         { Item.ItemID.dumpling, 30 },   //団子
         { Item.ItemID.Creampuff, 30 }, //シュークリーム
         { Item.ItemID.Macaron, 30 },   //マカロン
