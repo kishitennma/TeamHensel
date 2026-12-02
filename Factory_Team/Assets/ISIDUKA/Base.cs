@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class Base : MonoBehaviour
 {
-     // 素材の値段
+
+    // 所持金
+    [SerializeField] private int money = 0;
+
+    // 素材の値段
     private Dictionary<Item.ItemID, int> sellPrices =
         new Dictionary<Item.ItemID, int>()
     {
@@ -17,6 +21,18 @@ public class Base : MonoBehaviour
         { Item.ItemID.Macaron, 30 },   //マカロン
         { Item.ItemID.Pudding, 50 },   //プリン
     };
+
+    // 所持金を取得
+    public int GetMoney()
+    {
+        return money;
+    }
+
+    public void AddMoney(int amount)
+    {
+        money += amount;
+        Debug.Log("現在の所持金：" + money);
+    }
 
     // 売却価格を取得
     public int GetSellPrice(Item.ItemID id)

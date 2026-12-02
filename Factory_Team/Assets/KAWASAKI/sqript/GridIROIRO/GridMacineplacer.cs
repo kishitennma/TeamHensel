@@ -710,4 +710,26 @@ public bool HasObjectAt(Vector2Int cell)
 
         return obj.GetComponent<T>();
     }
+
+
+    //‰´‚ª’Ç‰Á‚µ‚½
+    // ŠO•”‚©‚ç‹@ŠB‚ğƒOƒŠƒbƒh‚É“o˜^
+    public void RegisterExternalMachine(
+        GameObject machine, Vector2Int startCell)
+    {
+        Machine_Base machineBase = GetMachineBase(machine);
+
+        if (machineBase == null) return;
+
+        machineBase.Set_GridPos(startCell);
+        machineBase.SetGridSystem(this);
+
+        RegisterMachine(machine, startCell);
+    }
+
+    // ŠO•”‚©‚ç‹@ŠB‚Ì“o˜^‚ğ‰ğœ
+    public void UnregisterExternalMachine(GameObject machine)
+    {
+        UnRegisterMachine(machine);
+    }
 }
