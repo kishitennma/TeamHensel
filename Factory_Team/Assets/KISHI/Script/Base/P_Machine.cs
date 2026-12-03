@@ -99,4 +99,13 @@ public class P_Machine: Machine_Base
             }
         }
     }
+    private void OnDestroy()
+    {
+        // •Û‚µ‚Ä‚¢‚é‘fŞ‚ª‚ ‚ê‚Îíœ
+        if (item_stock != null)
+        {
+            Destroy(item_stock.gameObject);
+            item_stock = null;
+        }
+    }
 }

@@ -59,6 +59,9 @@ public abstract class Machine_Base : MonoBehaviour
         machine_dir = Rotate_Direction(machine_dir);
         input_dir = Rotate_Direction(input_dir);
         output_dir = Rotate_Direction(output_dir);
+
+        // Œ©‚½–Ú‚ð90“x‰ñ“]
+        transform.Rotate(0, 0, -90);
     }
 
     public Vector2Int Get_Rotate_Size()//‰ñ“]Œã‚Ì‹@ŠB‚ÌƒTƒCƒYŽæ“¾
