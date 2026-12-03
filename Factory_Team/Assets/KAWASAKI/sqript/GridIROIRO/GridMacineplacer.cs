@@ -25,6 +25,9 @@ public class GridMacineplacer : MonoBehaviour
     // 配置モードか撤去モードか
     private bool isRemovalMode = false;
 
+    // 選択中の機械の回転角度
+    private int selected_rotation = 0;
+
     private Camera main_camera;
 
     // 移動中の機械
@@ -65,6 +68,28 @@ public class GridMacineplacer : MonoBehaviour
         }
 
         return machine_base;
+    }
+
+    // 選択中の機械の回転後サイズを取得
+    private Vector2Int GetSelectedRotatedSize()
+    {
+        Machine_Base machineBase = GetMachineBase(selected_prefab);
+
+        if (machineBase == null)
+        {
+            return Vector2Int.zero;
+        }
+
+        int width = machineBase.Width;
+        int height = machineBase.Height;
+
+        // 90度または270度なら縦横を入れ替える
+        if (selected_rotation == 90 || selected_rotation == 270)
+        {
+            return new Vector2Int(height, width);
+        }
+
+        return new Vector2Int(width, height);
     }
 
     private void Awake()
@@ -147,6 +172,23 @@ public class GridMacineplacer : MonoBehaviour
                 EndDragging();
             }
         }
+
+        // Rキーで機械を回転
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            if (selected_prefab != null && !isDragging)
+            {
+                selected_rotation = (selected_rotation + 90) % 360;
+
+                if (preview_object != null)
+                {
+                    preview_object.transform.rotation =
+                        Quaternion.Euler(0, 0, -selected_rotation);
+                }
+
+                Debug.Log("機械を回転：" + selected_rotation);
+            }
+        }
     }
 
     // 配置モード
@@ -182,6 +224,9 @@ public class GridMacineplacer : MonoBehaviour
         }
 
         preview_object = Instantiate(selected_prefab);
+
+        preview_object.transform.rotation =
+         Quaternion.Euler(0, 0, -selected_rotation);
 
         // SpriteRendererを取得
         preview_renderers =
@@ -230,16 +275,14 @@ public class GridMacineplacer : MonoBehaviour
     // 設置可能か確認
     private bool CanPlaceMachine(Vector2Int cellPosition)
     {
-        Machine_Base machine_base = GetMachineBase(selected_prefab);
+        Vector2Int rotatedSize = GetSelectedRotatedSize();
 
-        if (machine_base == null)
-        {
-            return false;
-        }
+        int width = rotatedSize.x;
+        int height = rotatedSize.y;
 
-        for (int x = 0; x < machine_base.Width; x++)
+        for (int x = 0; x < width; x++)
         {
-            for (int y = 0; y < machine_base.Height; y++)
+            for (int y = 0; y < height; y++)
             {
                 Vector2Int checkCell =
                     cellPosition + new Vector2Int(x, y);
@@ -252,9 +295,7 @@ public class GridMacineplacer : MonoBehaviour
         }
 
         return true;
-    }
-
-    // プレビューの位置を更新
+    }    // プレビューの位置を更新
     private void UpdatePreview()
     {
         if (preview_object == null || selected_prefab == null)
@@ -271,9 +312,10 @@ public class GridMacineplacer : MonoBehaviour
             return;
         }
 
-        int width = machine_base.Width;
-        int height = machine_base.Height;
+        Vector2Int rotatedSize = GetSelectedRotatedSize();
 
+        int width = rotatedSize.x;
+        int height = rotatedSize.y;
         Vector3 worldPosition =
             grid_system.CellToWorldCenter(cellPosition);
 
@@ -318,6 +360,7 @@ public class GridMacineplacer : MonoBehaviour
             preview_renderers = null;
         }
 
+        selected_rotation = 0;
         selected_prefab = prefab;
         isRemovalMode = false;
 
@@ -366,10 +409,11 @@ public class GridMacineplacer : MonoBehaviour
             return;
         }
 
-        int width = machine_base.Width;
-        int height = machine_base.Height;
+        Vector2Int rotatedSize = GetSelectedRotatedSize();
 
-        // クリックしたマスを取得
+        int width = rotatedSize.x;
+        int height = rotatedSize.y;        // クリックしたマスを取得
+
         Vector2Int cellPosition = GetMouseCellPosition();
 
         // 配置予定の全マスを確認
@@ -404,7 +448,13 @@ public class GridMacineplacer : MonoBehaviour
             spawnPosition,
             Quaternion.identity
         );
+
         Machine_Base new_machine_base = GetMachineBase(newMachine);
+
+        for (int i = 0; i < selected_rotation / 90; i++)
+        {
+            new_machine_base.Machine_Rotate();
+        }
 
         new_machine_base.Set_GridPos(cellPosition);
         new_machine_base.SetGridSystem(this);
@@ -473,15 +523,16 @@ public class GridMacineplacer : MonoBehaviour
             return;
         }
 
+        Vector2Int rotatedSize = machine_base.Get_Rotate_Size();
+
         Vector3 worldPosition =
             grid_system.CellToWorldCenter(newStartCell);
 
         worldPosition += new Vector3(
-            (machine_base.Width - 1) * 0.5f,
-            (machine_base.Height - 1) * 0.5f,
+            (rotatedSize.x - 1) * 0.5f,
+            (rotatedSize.y - 1) * 0.5f,
             0
         );
-
         moving_machine.transform.position = worldPosition;
     }
     //ドラッグ終了時の処理
@@ -501,9 +552,10 @@ public class GridMacineplacer : MonoBehaviour
             return;
         }
 
-        int width = machine_base.Width;
-        int height = machine_base.Height;
+        Vector2Int rotatedSize = machine_base.Get_Rotate_Size();
 
+        int width = rotatedSize.x;
+        int height = rotatedSize.y;
         bool canMove = true;
 
         // 移動先の全マスを確認
@@ -573,7 +625,7 @@ public class GridMacineplacer : MonoBehaviour
     }
 
 
-    //機械をグリッドに登録する
+    // 機械をグリッドに登録する
     private void RegisterMachine(
         GameObject machine, Vector2Int startCell)
     {
@@ -583,12 +635,20 @@ public class GridMacineplacer : MonoBehaviour
         {
             return;
         }
-        Debug.Log("{machine.name} / Width={machineBase.Width} / Height={machineBase.Height}");
+
+        // 回転後のサイズを取得
+        Vector2Int rotatedSize = machineBase.Get_Rotate_Size();
+
+        int width = rotatedSize.x;
+        int height = rotatedSize.y;
+
+        Debug.Log($"{machine.name} / Width={width} / Height={height}");
+
         machine_start_cells[machine] = startCell;
 
-        for (int x = 0; x < machineBase.Width; x++)
+        for (int x = 0; x < width; x++)
         {
-            for (int y = 0; y < machineBase.Height; y++)
+            for (int y = 0; y < height; y++)
             {
                 Vector2Int cell = startCell
                     + new Vector2Int(x, y);
@@ -599,7 +659,6 @@ public class GridMacineplacer : MonoBehaviour
             }
         }
     }
-
     //登録した機械を解除する
     private void UnRegisterMachine(GameObject machine)
     {
@@ -616,9 +675,11 @@ public class GridMacineplacer : MonoBehaviour
             return;
         }
 
-        for (int x = 0; x < machineBase.Width; x++)
+        Vector2Int rotatedSize = machineBase.Get_Rotate_Size();
+
+        for (int x = 0; x < rotatedSize.x; x++)
         {
-            for (int y = 0; y < machineBase.Height; y++)
+            for (int y = 0; y < rotatedSize.y; y++)
             {
                 Vector2Int cell = startCell
                     + new Vector2Int(x, y);
