@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      creampuff_0: 6464711044723369580
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
