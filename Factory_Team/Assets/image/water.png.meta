@@ -103,10 +103,10 @@ TextureImporter:
       name: water_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 3
-        width: 16
-        height: 23
+        x: 17
+        y: 7
+        width: 30
+        height: 44
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,8 +134,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      water_0: 8509550459451208454
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
