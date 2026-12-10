@@ -57,7 +57,7 @@ GameObject:
   - component: {fileID: 2721307645746522128}
   - component: {fileID: 3539833569788019742}
   m_Layer: 0
-  m_Name: CookieMachine
+  m_Name: Mixer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124,7 +124,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0.90713406, a: 1}
+  m_Color: {r: 0.98929596, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -158,5 +158,5 @@ MonoBehaviour:
   input_capacity: 2
   synthesis_time: 3
   output_item_list:
-  - item_id: 4
-    prefab: {fileID: 1725352362943085440, guid: f09807421ac35f54faded5dc9bbeb9ed, type: 3}
+  - item_id: 3
+    prefab: {fileID: 1725352362943085440, guid: 6a8baebfec7cbe7469073a19baa72761, type: 3}

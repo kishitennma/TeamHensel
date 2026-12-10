@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8871200790323311007}
   - component: {fileID: 1726413246815809470}
   m_Layer: 0
-  m_Name: Wheat_P_Machine
+  m_Name: Processing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,7 +112,6 @@ MonoBehaviour:
   material_processing: {fileID: 3668756710533354649, guid: a3c26e237cc40ff42afac5a03d084ec1, type: 3}
   processing_time: 3
   input_capacity: 2
-  output_item_prefab: {fileID: 623973014019459660, guid: 2352c5b0a54d873439f698da5ba887d5, type: 3}
 --- !u!1 &7114312121779286770
 GameObject:
   m_ObjectHideFlags: 0
@@ -160,4 +159,7 @@ MonoBehaviour:
   recipe_csv: {fileID: 4900000, guid: 2ea228555726ffc4187970f890fa98aa, type: 3}
   item_prefabs:
   - {fileID: 3394576452183998561, guid: e05dfaf36ba8df746aa5f9146a13b7f7, type: 3}
+  - {fileID: 623973014019459660, guid: 2352c5b0a54d873439f698da5ba887d5, type: 3}
+  - {fileID: 3394576452183998561, guid: b2ea5b07dc1fe2948a9a3e060549034d, type: 3}
+  - {fileID: 3394576452183998561, guid: 0185bb6be8b5f8240a138891870323cc, type: 3}
   - {fileID: 623973014019459660, guid: 2352c5b0a54d873439f698da5ba887d5, type: 3}
