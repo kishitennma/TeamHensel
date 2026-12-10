@@ -134,12 +134,27 @@ public class GridMacineplacer : MonoBehaviour
         // 左クリックしたとき
         if (Input.GetMouseButtonDown(0))
         {
-            //Uiクリック時は配置しない
-            if(EventSystem.current!=null&&EventSystem.current.IsPointerOverGameObject())
-            {
-                return;
 
+            if (EventSystem.current != null)
+            {
+                bool isUI = EventSystem.current.IsPointerOverGameObject();
+
+                Debug.Log("UI判定：" + isUI);
+
+                if (isUI)
+                {
+                    Debug.Log("UI上なので配置を中止");
+                    return;
+                }
             }
+
+            //Uiクリック時は配置しない
+            //if(EventSystem.current!=null&&EventSystem.current.IsPointerOverGameObject())
+            //{
+            //    return;
+
+            //}
+
 
             if (isRemovalMode)
             {
