@@ -6,31 +6,33 @@ public class Item : MonoBehaviour
 
           public enum ItemID
           {
-              wheat,//小麦
-              Choco,//チョコ
-              Cake,//ケーキ
-              Braed,//パン
-              Cookie,//クッキー
-              dumpling,//団子
-              Creampuff,//シュークリーム
-              Macaron,//マカロン
-              Pudding,//プリン
+              wheat,//
               flour,//小麦粉
+              custard,//カスタード
+              solt,//塩
+        　　　choco,//チョコ
               water,//水
               egg,//卵
               milk,//乳
               butter,//バター
               suger,//砂糖
-              meringue,//メレンゲ
               strawberry,//苺
+
+
+              Cookie,//クッキー
+              Dumpling,//団子
+              Creampuff,//シュークリーム
+              Macaron,//マカロン
+              Pudding,//プリン
               Jam,//ジャム
               Kiji,//生地
               SweetBread,//菓子パン
               JamBread,//ジャムパン
-              solt,//塩
+              Cake,//ケーキ
+            　Braed,//パン
 
 
-              None = 9999,
+        None = 9999,
           } 
 
     public ItemID itemID;

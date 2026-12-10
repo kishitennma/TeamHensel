@@ -1,3 +1,4 @@
-﻿InputMaterialID,OutputMaterialID,InputAmount,OutputAmount
-Wheat,flour,2,1
-flour,Braed,2,1
+InputMaterialID	OutputMaterialID	InputAmount	OutputAmount
+Wheat	flour	2	1
+Kiji	Braed	2	1
+strawberry	Jam	2	1

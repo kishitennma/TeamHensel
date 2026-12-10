@@ -12,11 +12,11 @@ public class Base : MonoBehaviour
         new Dictionary<Item.ItemID, int>()
     {
         { Item.ItemID.wheat, 3 },     //小麦
-        { Item.ItemID.Choco, 3 },     //チョコ
+        { Item.ItemID.choco, 3 },     //チョコ
         { Item.ItemID.Cake, 20 },     //ケーキ
         { Item.ItemID.Braed, 20 },     //パン
         { Item.ItemID.Cookie, 20 },    //クッキー
-        { Item.ItemID.dumpling, 30 },   //団子
+        { Item.ItemID.Dumpling, 30 },   //団子
         { Item.ItemID.Creampuff, 30 }, //シュークリーム
         { Item.ItemID.Macaron, 30 },   //マカロン
         { Item.ItemID.Pudding, 50 },   //プリン

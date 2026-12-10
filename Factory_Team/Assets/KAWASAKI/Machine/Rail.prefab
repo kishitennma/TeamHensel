@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3947774741329463996}
   - component: {fileID: 5387443659476235410}
   - component: {fileID: 5012591094324337395}
+  - component: {fileID: 7560489401687466215}
   m_Layer: 0
   m_Name: Rail
   m_TagString: Untagged
@@ -110,3 +111,25 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   move_speed: 2
   item_prefab: {fileID: 3394576452183998561, guid: e05dfaf36ba8df746aa5f9146a13b7f7, type: 3}
+--- !u!95 &7560489401687466215
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786100747177244836}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2a26cffe8f8f5864fa15dac0bd9dcb16, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
