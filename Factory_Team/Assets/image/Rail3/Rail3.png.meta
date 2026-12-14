@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Rail3_0: 1157227211700985202
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

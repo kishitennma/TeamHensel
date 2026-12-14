@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1690078411632119087}
   - component: {fileID: 8871200790323311007}
   - component: {fileID: 1726413246815809470}
+  - component: {fileID: -4214518413191644946}
   m_Layer: 0
   m_Name: Processing
   m_TagString: Untagged
@@ -109,9 +110,23 @@ MonoBehaviour:
   output_dir: 1
   machine_dir: 1
   size: {x: 1, y: 1}
-  material_processing: {fileID: 3668756710533354649, guid: a3c26e237cc40ff42afac5a03d084ec1, type: 3}
+  material_processing: {fileID: -4214518413191644946}
   processing_time: 3
   input_capacity: 2
+--- !u!114 &-4214518413191644946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2287939088099050354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6056356ca99c44746894fbb40499bc68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipe_csv: {fileID: 4900000, guid: 2ea228555726ffc4187970f890fa98aa, type: 3}
+  item_prefabs: []
 --- !u!1 &7114312121779286770
 GameObject:
   m_ObjectHideFlags: 0
