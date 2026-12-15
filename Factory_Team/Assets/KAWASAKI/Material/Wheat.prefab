@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6020997809274454646}
   - component: {fileID: 3394576452183998561}
   m_Layer: 0
-  m_Name: Wheat
+  m_Name: wheat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

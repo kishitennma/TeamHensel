@@ -6,7 +6,7 @@ public class Item : MonoBehaviour
 
           public enum ItemID
           {
-              wheat,//
+              wheat,//小麦
               flour,//小麦粉
               custard,//カスタード
               solt,//塩
