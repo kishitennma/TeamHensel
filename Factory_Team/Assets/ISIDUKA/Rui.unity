@@ -1315,6 +1315,7 @@ MonoBehaviour:
   - {fileID: 786100747177244836, guid: 074f56e647282ca47839e1708f215602, type: 3}
   - {fileID: 4126816330405732602, guid: 218b006cad6fc9044b8e47eb3adb4c20, type: 3}
   - {fileID: 2187673403666907135, guid: dea9bf56a020bb6418083b5ddfb9ee37, type: 3}
+  - {fileID: 786100747177244836, guid: dc3cf18d84e8ad047bc313b78c265a39, type: 3}
 --- !u!4 &358455778
 Transform:
   m_ObjectHideFlags: 0
@@ -1989,7 +1990,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 486658284}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1339051946}
+        m_TargetAssemblyTypeName: Button, Assembly-CSharp
+        m_MethodName: Modeswitch
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 358455777}
+        m_TargetAssemblyTypeName: GridMacineplacer, Assembly-CSharp
+        m_MethodName: SelectMachine
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 7
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &486658284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2734,7 +2759,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -3160,7 +3185,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 674713506}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1339051946}
+        m_TargetAssemblyTypeName: Button, Assembly-CSharp
+        m_MethodName: Modeswitch
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 358455777}
+        m_TargetAssemblyTypeName: GridMacineplacer, Assembly-CSharp
+        m_MethodName: SelectMachine
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &674713506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5113,7 +5162,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -26.1, y: 14.705}
+  m_AnchoredPosition: {x: -26.100006, y: 23.000008}
   m_SizeDelta: {x: 698.3, y: 142.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1084876476
@@ -8140,7 +8189,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: "\u30EC\u30FC\u30EB"
 --- !u!222 &1900932721
 CanvasRenderer:
   m_ObjectHideFlags: 0
