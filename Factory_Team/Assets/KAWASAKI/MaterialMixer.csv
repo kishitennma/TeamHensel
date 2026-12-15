@@ -1,4 +1,5 @@
-Input1	Input2	Output
-choco	Kiji	Cookie
-Braed	Jam	JamBread
-flour	water	Kiji
+Input1,Input2,Output
+choco,Kiji,Cookie
+Bread,Jam,JamBread
+flour,water,Kiji
+strawberry,milk,StrawberryMilk

@@ -34,6 +34,9 @@ public class ProcessingMachine : Machine_Base
     private Queue<Item> waiting_output_items = new Queue<Item>();
     private void Update()
     {
+
+
+        Debug.Log("ProcessingMachine Update!");
         // 加工中のタイマー処理
         if (is_processing)
         {
@@ -75,6 +78,8 @@ public class ProcessingMachine : Machine_Base
     }
     private void Awake()
     {
+
+        Debug.Log("ProcessingMachine Awake!");
         material_processing =
             GetComponentInChildren<MaterialProcessing>();
 
@@ -93,9 +98,11 @@ public class ProcessingMachine : Machine_Base
 
     public override bool Recive_Item(Item item)
     {
+
         //アイテムが空なら受け取らない
         if(item==null)
         {
+            Debug.Log("アイテムが空です");
             return false;
         }
 

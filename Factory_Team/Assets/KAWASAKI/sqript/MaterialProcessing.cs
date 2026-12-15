@@ -115,7 +115,9 @@ public class MaterialProcessing : MonoBehaviour
 );
         foreach (var recipe in recipes)
         {
-            Debug.Log("“o˜^‚³‚ê‚½ƒŒƒVƒsIDF" + recipe.Key);
+            Debug.Log(
+        $"“o˜^IDF[ {recipe.Key} ] •¶š”F{recipe.Key.Length}"
+    );
         }
     }
 
@@ -129,9 +131,15 @@ public class MaterialProcessing : MonoBehaviour
         Debug.Log("ŒŸõIDF" + inputMaterialId);
         Debug.Log("“o˜^Œ”F" + recipes.Count);
 
+        Debug.Log(
+            $"ŒŸõIDF[ {inputMaterialId} ] •¶š”F{inputMaterialId.Length}"
+        );
+
         foreach (var r in recipes)
         {
-            Debug.Log("“o˜^IDF" + r.Key);
+            Debug.Log(
+                $"“o˜^IDF[ {r.Key} ] •¶š”F{r.Key.Length}"
+            );
         }
 
         bool result = recipes.TryGetValue(inputMaterialId, out recipe);
