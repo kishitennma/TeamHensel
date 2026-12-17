@@ -17,6 +17,9 @@ public abstract class Machine_Base : MonoBehaviour
     [SerializeField] private Direction output_dir;//アウトプットが向いている方向
     [SerializeField] private Direction machine_dir = Direction.RIGHT;//機械自体の向いている方向
 
+    [SerializeField] private int purchasePrice = 10;
+    public int PurchasePrice => purchasePrice;
+
     public Direction InputDir => input_dir;
     public Direction OutputDir => output_dir;
     public Direction MachinetDir => machine_dir;

@@ -9,11 +9,11 @@ public class EXshop : Machine_Base
     {
         if (item == null)
         {
-            Debug.Log("受け取ったアイテムがnullです");
+            //Debug.Log("受け取ったアイテムがnullです");
             return false;
         }
 
-        Debug.Log("売却機がアイテムを受け取りました：" + item.name);
+        //("売却機がアイテムを受け取りました：" + item.name);
 
         // アイテムIDから売却価格を取得
         int price = baseManager.GetSellPrice(item.itemID);

@@ -141,7 +141,7 @@ public class EXshopGrid : MonoBehaviour
         //new_machine_base.SetGridSystem(this);
         // 占有マスと配置位置を登録
         RegisterMachine(newMachine, cellPosition);
-        Debug.Log($"{selected_prefab.name}を配置しました: {cellPosition}");
+        //Debug.Log($"{selected_prefab.name}を配置しました: {cellPosition}");
 
     }
 
@@ -170,7 +170,7 @@ public class EXshopGrid : MonoBehaviour
         {
             return;
         }
-        Debug.Log("{machine.name} / Width={machineBase.Width} / Height={machineBase.Height}");
+        //Debug.Log("{machine.name} / Width={machineBase.Width} / Height={machineBase.Height}");
         machine_start_cells[machine] = startCell;
 
         for (int x = 0; x < machineBase.Width; x++)
@@ -182,7 +182,7 @@ public class EXshopGrid : MonoBehaviour
 
                 placed_machines[cell] = machine;
 
-                Debug.Log($"機械登録：{machine.name} / 座標：{cell}");
+                //($"機械登録：{machine.name} / 座標：{cell}");
             }
         }
     }

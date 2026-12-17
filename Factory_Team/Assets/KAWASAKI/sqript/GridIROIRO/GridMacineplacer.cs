@@ -5,6 +5,8 @@ using UnityEngine.EventSystems;
 
 public class GridMacineplacer : MonoBehaviour
 {
+    [SerializeField] private Base baseManager;
+
     [Header("配置に必要な設定")]
     [SerializeField] private GridSystem grid_system;
 
@@ -139,11 +141,11 @@ public class GridMacineplacer : MonoBehaviour
             {
                 bool isUI = EventSystem.current.IsPointerOverGameObject();
 
-                Debug.Log("UI判定：" + isUI);
+                //Debug.Log("UI判定：" + isUI);
 
                 if (isUI)
                 {
-                    Debug.Log("UI上なので配置を中止");
+                    //Debug.Log("UI上なので配置を中止");
                     return;
                 }
             }
@@ -375,6 +377,11 @@ public class GridMacineplacer : MonoBehaviour
             preview_renderers = null;
         }
 
+        // プレハブ選択
+        selected_prefab = machine_prefabs[prefabIndex];
+
+        Debug.Log("購入しました！");
+
         selected_rotation = 0;
         selected_prefab = prefab;
         isRemovalMode = false;
@@ -446,6 +453,14 @@ public class GridMacineplacer : MonoBehaviour
                 }
             }
         }
+
+        // 機会をできるか確認
+        if (!baseManager.TrySpendMoney(machine_base.PurchasePrice))
+        {
+            Debug.Log("お金が足りません！");
+            return;
+        }
+
 
         // 機械の中心位置を計算
         Vector3 spawnPosition =

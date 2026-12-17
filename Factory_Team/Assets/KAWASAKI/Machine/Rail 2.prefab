@@ -108,6 +108,7 @@ MonoBehaviour:
   input_dir: 3
   output_dir: 2
   machine_dir: 1
+  purchasePrice: 1
   size: {x: 1, y: 1}
   move_speed: 2
   item_prefab: {fileID: 3394576452183998561, guid: e05dfaf36ba8df746aa5f9146a13b7f7, type: 3}
