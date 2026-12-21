@@ -29,7 +29,8 @@ public class Item : MonoBehaviour
               SweetBread,//菓子パン
               JamBread,//ジャムパン
               Cake,//ケーキ
-            　Braed,//パン
+            　Bread,//パン
+              StrawberryMilk,//苺ミルク
 
 
         None = 9999,

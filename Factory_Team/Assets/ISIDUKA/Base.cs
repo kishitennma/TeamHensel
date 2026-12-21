@@ -28,7 +28,7 @@ public class Base : MonoBehaviour
         { Item.ItemID.wheat, 3 },     //小麦
         { Item.ItemID.choco, 3 },     //チョコ
         { Item.ItemID.Cake, 20 },     //ケーキ
-        { Item.ItemID.Braed, 20 },     //パン
+        { Item.ItemID.Bread, 20 },     //パン
         { Item.ItemID.Cookie, 20 },    //クッキー
         { Item.ItemID.Dumpling, 30 },   //団子
         { Item.ItemID.Creampuff, 30 }, //シュークリーム
