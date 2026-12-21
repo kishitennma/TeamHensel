@@ -50,6 +50,8 @@ MonoBehaviour:
   - {fileID: 3394576452183998561, guid: 0185bb6be8b5f8240a138891870323cc, type: 3}
   - {fileID: 3394576452183998561, guid: b2ea5b07dc1fe2948a9a3e060549034d, type: 3}
   - {fileID: 623973014019459660, guid: 2352c5b0a54d873439f698da5ba887d5, type: 3}
+  - {fileID: 1725352362943085440, guid: 6a8baebfec7cbe7469073a19baa72761, type: 3}
+  - {fileID: 1725352362943085440, guid: 731b676a1d2de1945b062f2a87713425, type: 3}
 --- !u!1 &6532451606710344442
 GameObject:
   m_ObjectHideFlags: 0

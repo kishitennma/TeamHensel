@@ -67,19 +67,34 @@ public class F_Machine : Machine_Base
         if (is_synthesizing || waiting_output_item != null)
             return false;
 
-        if (input_items.Count >= input_capacity)
+        Item.ItemID new_id = item.GetItemID();
+
+        // すでにストックしている素材と同じIDか確認
+        bool same_id = false;
+
+        foreach (Item stock_item in input_items)
+        {
+            if (stock_item != null && stock_item.GetItemID() == new_id)
+            {
+                same_id = true;
+                break;
+            }
+        }
+
+        // 新しい種類の場合だけ容量を確認
+        if (!same_id && Get_Input_Type_Count() >= input_capacity)
             return false;
 
-        // 素材を受け取る
+        // 素材をストック
         input_items.Add(item);
 
-        Debug.Log("素材を受け取りました：" + item.name);
+        Debug.Log("素材をストックしました：" + item.name);
 
-        // 2個揃ったらレシピ検索
-        if (input_items.Count == input_capacity)
+        // 2種類以上になったらレシピ検索
+        if (Get_Input_Type_Count() >= 2)
         {
             Item.ItemID id1 = input_items[0].GetItemID();
-            Item.ItemID id2 = input_items[1].GetItemID();
+            Item.ItemID id2 = new_id;
 
             bool recipe_found = Recipe_Search(
                 id1,
@@ -87,7 +102,6 @@ public class F_Machine : Machine_Base
                 out Item.ItemID result_id
             );
 
-            // レシピの有無に関係なく素材を消費
             Consume_Input_Items();
 
             if (recipe_found)
@@ -102,6 +116,27 @@ public class F_Machine : Machine_Base
         }
 
         return true;
+    }
+
+    // ストックしている素材の種類数を取得
+    private int Get_Input_Type_Count()
+    {
+        List<Item.ItemID> ids = new List<Item.ItemID>();
+
+        foreach (Item item in input_items)
+        {
+            if (item == null)
+                continue;
+
+            Item.ItemID id = item.GetItemID();
+
+            if (!ids.Contains(id))
+            {
+                ids.Add(id);
+            }
+        }
+
+        return ids.Count;
     }
 
     private void Consume_Input_Items()

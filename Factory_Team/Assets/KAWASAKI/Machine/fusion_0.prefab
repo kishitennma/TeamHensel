@@ -113,7 +113,11 @@ MonoBehaviour:
   mixer_recipe: {fileID: -8211880273302237749}
   input_capacity: 2
   synthesis_time: 3
-  output_item_list: []
+  output_item_list:
+  - item_id: 17
+    prefab: {fileID: 1725352362943085440, guid: b2cc6dc1f86ca23409e0807f99e89d1f, type: 3}
+  - item_id: 19
+    prefab: {fileID: 1725352362943085440, guid: 19e27ef1ef3b58149a5dd201d7726370, type: 3}
 --- !u!114 &-8211880273302237749
 MonoBehaviour:
   m_ObjectHideFlags: 0
