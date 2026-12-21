@@ -59,10 +59,10 @@ public class RailSystem : Machine_Base
             return;
         }
 
-        Debug.Log(
-            "移動中：" + item_carry.name +
-            " / 移動先：" + target_position
-        );
+        //Debug.Log(
+        //    "移動中：" + item_carry.name +
+        //    " / 移動先：" + target_position
+        //);
 
         item_carry.transform.position = Vector3.MoveTowards(
             item_carry.transform.position,
@@ -70,7 +70,7 @@ public class RailSystem : Machine_Base
             move_speed * Time.deltaTime
         );
 
-        Debug.Log("現在位置：" + item_carry.transform.position);
+        //Debug.Log("現在位置：" + item_carry.transform.position);
 
         if (Vector3.Distance(
             item_carry.transform.position,

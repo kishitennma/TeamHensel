@@ -49,6 +49,12 @@ public class Base : MonoBehaviour
         money += amount;
         total_money += amount;
 
+        // 確認用ログ
+        Debug.Log("獲得金額：" + amount);
+        Debug.Log("累計獲得金額：" + total_money);
+        Debug.Log("現在のレベル：" + level);
+        Debug.Log("次の目標金額：" + levelTargets[level - 1]);
+
         // レベルアップ判定
         while (level <= levelTargets.Length &&
                total_money >= levelTargets[level - 1])
