@@ -153,6 +153,7 @@ MonoBehaviour:
   input_dir: 3
   output_dir: 1
   machine_dir: 1
+  purchasePrice: 10
   size: {x: 1, y: 2}
   mixer_recipe: {fileID: 991054124781262928}
   input_capacity: 2

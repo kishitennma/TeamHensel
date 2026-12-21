@@ -29,7 +29,12 @@ public class MixerRecipe : MonoBehaviour
     public void LoadRecipes()
     {
         recipes.Clear();
-
+        Debug.Log("読み込み対象：" + recipe_csv.name);
+        Debug.Log("CSVの先頭行：" + recipe_csv.text.Split(
+            new[] { "\r\n", "\n", "\r" },
+            System.StringSplitOptions.None
+        )[0]);
+        Debug.Log("MixerRecipe InstanceID：" + GetInstanceID());
         if (recipe_csv == null)
         {
             Debug.LogError("MixerRecipe: CSVが設定されていません。");
@@ -43,12 +48,14 @@ public class MixerRecipe : MonoBehaviour
 
         // CSVヘッダー確認
         if (lines.Length == 0 ||
-            lines[0].Trim() != "Input1,Input2,Output")
+            lines[0].Trim().TrimStart('\uFEFF') !=
+            "Input1,Input2,Output")
         {
-            Debug.LogError("クラフトCSVのヘッダーが不正です");
+            Debug.LogError(
+                "クラフトCSVのヘッダーが不正です：" + lines[0]
+            );
             return;
         }
-
         // 2行目以降を読み込む
         for (int i = 1; i < lines.Length; i++)
         {
