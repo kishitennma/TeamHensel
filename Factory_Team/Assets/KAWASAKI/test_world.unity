@@ -701,6 +701,70 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 387016344}
   m_CullTransparentMesh: 1
+--- !u!1 &424861349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 424861352}
+  - component: {fileID: 424861351}
+  - component: {fileID: 424861350}
+  m_Layer: 0
+  m_Name: Base
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &424861350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424861349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245e7f5a7655b4243b81f2937081cd27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseManager: {fileID: 424861351}
+  gaugeImage: {fileID: 0}
+  levelText: {fileID: 0}
+--- !u!114 &424861351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424861349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 023d4f20b041b404eb6107df6872ee95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  money: 100
+  level: 1
+  total_money: 0
+  levelTargets: 0a0000001e0000003c0000006400000096000000
+--- !u!4 &424861352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424861349}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.7255481, y: -0.57489866, z: 1079.8337}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &427914490
 GameObject:
   m_ObjectHideFlags: 0
@@ -1357,6 +1421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07354c43cbf8c114aacb5d4796698d9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  baseManager: {fileID: 424861351}
   grid_system: {fileID: 1433547687}
   machine_prefabs:
   - {fileID: 8524396106365709555, guid: 21ecd9f583dbe6a43b75a03af68e75f6, type: 3}
@@ -3059,3 +3124,4 @@ SceneRoots:
   - {fileID: 625716470}
   - {fileID: 99197910}
   - {fileID: 2042480663410097116}
+  - {fileID: 424861352}
